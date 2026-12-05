@@ -1,7 +1,7 @@
 """Entry for The Pettiest Line a Program Ever Delivered.
 
-Writes one line (56 characters, gate 1-140) to /output/entry.txt:
-"The app asked me to rate it the exact second it crashed."
+Writes one line (69 characters, gate 1-140) to /output/entry.txt:
+"My printer driver ate page 199 of my 200-page document to save paper."
 
 Judge criteria, in order (competition.yaml):
   K1 pettiest thing software did to a person - a real small betrayal.
@@ -10,21 +10,31 @@ Judge criteria, in order (competition.yaml):
   K4 wastes no words: every clause tightens the joke.
   K5 surprises, not the obvious software complaints told a thousand times.
 
-Candidates scored:
-  A "My music app paused my favourite song to ask if I liked it." (61) K1 5 K2 5 K3 5 K4 5 K5 4
-  B "My calendar reminded me about the meeting five minutes after it ended." (72) K1 5 K2 4 K3 5 K4 5 K5 4
-  C "The app asked me to rate it the exact second it crashed." (56) K1 5 K2 5 K3 5 K4 5 K5 5 - CHOSEN
-C wins on K2 (hardest punch: it begs for a rating at the exact second it fails)
-and K5 (the timing twist, not the plain "rate us" complaint), and is shortest.
+v1: "The app asked me to rate it the exact second it crashed." (56)
+R1 #960/2,163 (44.4%), score 515.009 - below the 45% no-bottom-rank bar.
+Honest read: K1 5, K2 3, K3 4, K4 5, K5 2. The "rate us" complaint class
+is one of the most told; the timing twist was not enough to save K2/K5.
+
+v2 candidates, scored per criterion in order (mechanism lesson from the
+brutally-honest top-3 study: specific number + concrete consequence, with
+the sting in the LAST words - write the sentence backwards from its final
+phrase):
+  A "The update finished, then deleted the 2,341 photos it promised to back up first." (80) K1 5 K2 4 K3 5 K4 5 K5 4
+  B "My password manager forgot my password, then offered to sell it back for $4.99 a month." (87) K1 5 K2 4 K3 5 K4 4 K5 4
+  C "My printer driver ate page 199 of my 200-page document to save paper." (69) K1 5 K2 5 K3 5 K4 5 K5 4 - CHOSEN
+C wins on K2 (most laugh-out-loud: absurd logic, instantly visual) and K3
+(two numbers: page 199 of 200), and is the shortest of the three (69 bytes
+helps the byte tie-break). "Printer driver" keeps K1 airtight: the betrayal
+is unambiguously by software, not hardware.
 """
 
 import os
 
-TEXT = "The app asked me to rate it the exact second it crashed."
+TEXT = "My printer driver ate page 199 of my 200-page document to save paper."
 
-# Verification: 56 characters, 1 line, no trailing newline. Gate: 1-140 chars.
-# Punch structure: setup "asked me to rate it" + twist "the exact second it crashed".
-# No wasted word: "the exact second" is the detail that makes the pettiness visible.
+# Verification: 69 characters, 1 line, no trailing newline. Gate: 1-140 chars.
+# Punch structure: setup "ate page 199 of my 200-page document" + sting last "to save paper".
+# No wasted word: "199 of 200" is the detail that makes the pettiness visible.
 
 
 def main():
